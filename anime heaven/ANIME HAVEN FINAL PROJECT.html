@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anime Haven | Record of Ragnarok</title>
+
+<style>
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+:root {
+    --red: #e00000;
+    --gold: #d6ad55;
+    --dark: #111;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #111;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--red);
+}
+
+.logo {
+    color: var(--red);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.85)),
+    url("images/ragnarok-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    color: var(--red);
+    font-size: clamp(45px, 9vw, 85px);
+    line-height: 1.1;
+    text-shadow: 0 0 25px #900;
+}
+
+.hero h2 {
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 15px auto 25px;
+    color: #ddd;
+    font-size: 18px;
+}
+
+.subtitle {
+    color: #ff3333;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #a00000;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px red;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: var(--gold);
+    font-size: 36px;
+    margin: 15px 0 25px;
+}
+
+.story {
+    background: #111;
+}
+
+.story p {
+    max-width: 850px;
+    margin: 15px auto;
+    color: #ccc;
+    font-size: 17px;
+}
+
+/* ADAM SECTION */
+
+.adam-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+    background: #190b0b;
+}
+
+.adam-section img {
+    width: 100%;
+    max-width: 400px;
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 0 25px #800;
+}
+
+.adam-info {
+    flex: 1;
+}
+
+.adam-info h2 {
+    color: var(--red);
+    font-size: 50px;
+}
+
+.adam-info p {
+    margin: 15px 0;
+    color: #ddd;
+}
+
+/* ADAM VS ZEUS */
+
+.battle-section {
+    background:
+    radial-gradient(circle, #410000, #100000, #050505);
+    border-top: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+}
+
+.battle-arena {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.battle-character {
+    flex: 1;
+    background: #171010;
+    padding: 15px;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.battle-character img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.battle-character h3 {
+    font-size: 35px;
+    margin-top: 10px;
+}
+
+.adam-side {
+    border: 2px solid var(--gold);
+}
+
+.zeus-side {
+    border: 2px solid var(--red);
+}
+
+.versus {
+    font-size: 65px;
+    color: #ff2222;
+    font-weight: bold;
+    text-shadow: 0 0 20px red;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    to {
+        transform: scale(1.2);
+    }
+}
+
+.battle-description {
+    max-width: 800px;
+    margin: 40px auto 0;
+    color: #ccc;
+}
+
+.battle-quote {
+    color: #ff3333;
+    font-weight: bold;
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+/* FIGHTERS GALLERY */
+
+.fighters {
+    background: #0b0b0b;
+}
+
+.fighter-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+.fighter-card {
+    background: #171717;
+    border: 2px solid #650000;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.fighter-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px red;
+}
+
+.fighter-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.fighter-card h3 {
+    color: var(--red);
+    margin-top: 12px;
+}
+
+.fighter-card p {
+    color: #bbb;
+    padding-bottom: 15px;
+}
+
+/* CONTACT FORM */
+
+.contact {
+    background: #160909;
+}
+
+.contact-form {
+    max-width: 550px;
+    margin: 30px auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #700;
+    border-radius: 5px;
+    background: #111;
+    color: white;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--red);
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    border-top: 2px solid var(--red);
+    text-align: center;
+    padding: 25px;
+    color: #999;
+}
+
+/* RESPONSIVENESS */
+
+@media(max-width: 850px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+    }
+
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .adam-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .fighter-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .fighter-container {
+        grid-template-columns: 1fr;
+    }
+
+    .battle-arena {
+        flex-direction: column;
+    }
+
+    .battle-character {
+        width: 100%;
+    }
+
+    .versus {
+        font-size: 50px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .battle-character img {
+        height: 300px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="#home" class="logo">ANIME HAVEN</a>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#adam">Adam</a></li>
+            <li><a href="#battle">Battle</a></li>
+            <li><a href="#fighters">Fighters</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div>
+
+        <p class="subtitle">THE FINAL BATTLE FOR HUMANITY</p>
+
+        <h1>RECORD OF<br>RAGNAROK</h1>
+
+        <h2>GODS VS HUMANITY</h2>
+
+        <p>
+            Thirteen gods. Thirteen humans.
+            One tournament to decide the fate
+            of the human race.
+        </p>
+
+        <a href="#about" class="btn">DISCOVER THE STORY</a>
+
+    </div>
+
+</section>
+
+<!-- STORY -->
+
+<section class="story" id="about">
+
+    <p class="subtitle">THE LEGEND BEGINS</p>
+
+    <h2>The Story of Ragnarok</h2>
+
+    <p>
+        Every 1,000 years, the gods gather together
+        to decide whether humanity deserves to continue
+        existing.
+    </p>
+
+    <p>
+        After witnessing humanity's destruction,
+        greed and cruelty, the gods decide that
+        mankind should be erased forever.
+    </p>
+
+    <p>
+        However, Brunhilde, one of the Valkyrie sisters,
+        refuses to accept this decision. She challenges
+        the gods to Ragnarok, a legendary tournament
+        between gods and humanity.
+    </p>
+
+    <p>
+        The tournament consists of thirteen battles.
+        The first side to win seven matches will claim
+        victory.
+    </p>
+
+    <p>
+        With the help of the Valkyries and their
+        special ability called Volundr, humanity's
+        greatest warriors receive divine weapons
+        capable of challenging the gods.
+    </p>
+
+    <h2>CAN HUMANITY SURVIVE?</h2>
+
+</section>
+
+<!-- ADAM -->
+
+<section class="adam-section" id="adam">
+
+    <img src="father.png" alt="Adam from Record of Ragnarok">
+
+    <div class="adam-info">
+
+        <p class="subtitle">THE FATHER OF HUMANITY</p>
+
+        <h2>ADAM</h2>
+
+        <p>
+            Adam is the first human ever created
+            and the father of all mankind.
+        </p>
+
+        <p>
+            In Ragnarok, Adam steps into the arena
+            to fight Zeus, the king of the gods.
+        </p>
+
+        <p>
+            His special ability, Eyes of the Lord,
+            allows him to copy the techniques of
+            the gods after witnessing them.
+        </p>
+
+        <p>
+            Adam represents courage, sacrifice,
+            determination and a father's love
+            for his children.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ADAM VS ZEUS -->
+
+<section class="battle-section" id="battle">
+
+    <p class="subtitle">RAGNAROK - ROUND TWO</p>
+
+    <h2>ADAM VS ZEUS</h2>
+
+    <div class="battle-arena">
+
+        <div class="battle-character adam-side">
+
+            <img src="god.jfif"alt="ZEUS"
+            
+            <h3>ZEUS</h3>
+
+            <p>KING OF THE GODS</p>
+
+        </div>
+
+        <div class="versus">VS</div>
+
+        <div class="battle-character zeus-side">
+
+            <img src="adam 3.png" alt="Adam">
+
+            <h3>ADAM</h3>
+
+            <p>FATHER OF HUMANITY</p>
+
+        </div>
+
+    </div>
+
+    <div class="battle-description">
+
+        <h2>THE BATTLE FOR HUMANITY</h2>
+
+        <p>
+            In the second round of Ragnarok, Adam
+            faces Zeus in an incredible battle.
+            Adam uses his Eyes of the Lord to copy
+            the techniques of the gods.
+        </p>
+
+        <p>
+            Despite Zeus's overwhelming power,
+            Adam refuses to surrender.
+        </p>
+
+        <p class="battle-quote">
+            A FATHER DOESN'T NEED A REASON
+            TO PROTECT HIS CHILDREN!
+        </p>
+
+        <p>
+            SPOILER: Zeus wins Round Two,
+            but Adam's bravery inspires humanity.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FIGHTERS -->
+
+<section class="fighters" id="fighters">
+
+    <p class="subtitle">THE CHAMPIONS</p>
+
+    <h2>Legendary Fighters</h2>
+
+    <div class="fighter-container">
+
+        <div class="fighter-card">
+            <img src="adam 3.png" alt="Adam">
+            <h3>ADAM</h3>
+            <p>Father of Humanity</p>
+        </div>
+
+        <div class="fighter-card">
+            <img src="zeus2.webp" alt="Zeus">
+            <h3>ZEUS</h3>
+            <p>King of the Gods</p>
+        </div>
+
+        <div class="fighter-card">
+            <img src="mjolnir.webp" alt="Thor">
+            <h3>THOR</h3>
+            <p>God of Thunder</p>
+        </div>
+
+        <div class="fighter-card">
+            <img src="bunhilde.webp" alt="Brunhilde">
+            <h3>BRUNHILDE</h3>
+            <p>Leader of the Valkyries</p>
+        </div>
+
+        <div class="fighter-card">
+            <img src="lu bu.png" alt="Lu Bu">
+            <h3>LÜ BU</h3>
+            <p>Strongest General</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <p class="subtitle">GET IN TOUCH</p>
+
+    <h2>CONTACT ANIME HAVEN</h2>
+
+    <p>
+        Thank you for visiting Anime Haven!
+        Tell us what you think about our website.
+    </p>
+
+    <form class="contact-form" id="contactForm">
+
+        <input type="text" id="name"
+        placeholder="Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Your Email" required>
+
+        <textarea id="message"
+        placeholder="Write your message here..."
+        required></textarea>
+
+        <button type="submit" class="btn">
+            SEND MESSAGE
+        </button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        &copy; 2026 ANIME HAVEN
+    </p>
+
+    <p>
+        Created by Odeniyi Juwon Leonard
+    </p>
+
+    <p>THE BATTLE BETWEEN GODS AND HUMANITY!</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+
+    navbar.classList.toggle("active");
+
+    const isOpen = navbar.classList.contains("active");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
+});
+
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navbar.classList.remove("active");
+
+        menuBtn.textContent = "☰";
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    alert(
+        "Thank you, " + name +
+        "! Your message has been received on this page."
+    );
+
+    this.reset();
+
+});
+
+// WELCOME MESSAGE IN CONSOLE
+
+console.log("Welcome to Anime Haven!");
+
+</script>
+
+</body>
+</html>
